@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data and outputs
+data/
+output/
+signatures/
+buckets/
+remove_ids/
+deduplicated_output/
+*.minhash.sig
+*.dups
+*.remove
+*.clusters
+*.sizes
+
+# Logs
+logs/
+*.log
+slurm_logs/
+slurm-*.out
+
+# Config overrides
+config/local_*.yaml

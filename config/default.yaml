@@ -1,0 +1,69 @@
+# MinHash Deduplication Pipeline Configuration
+# See README.md for detailed parameter descriptions.
+
+# --- Input / Output ---
+input:
+  # Path to JSONL files to deduplicate (local or S3)
+  data_folder: "data/input/"
+  # Reader type: "jsonl" or "huggingface"
+  reader_type: "jsonl"
+  # For HuggingFace reader only
+  hf_dataset: null
+  hf_dataset_options: null
+
+output:
+  # Where to write deduplicated JSONL files
+  data_folder: "data/output/deduplicated/"
+  # Where to write excluded (duplicate) documents (set to null to discard)
+  exclusion_folder: "data/output/removed/"
+  # Compression for output files
+  compression: "gzip"
+
+# --- MinHash Configuration ---
+minhash:
+  # Number of words per shingle (n-gram size)
+  n_grams: 5
+  # Number of LSH bands (buckets)
+  num_buckets: 14
+  # Number of hash functions per band
+  hashes_per_bucket: 8
+  # Random seed for reproducibility
+  seed: 1
+
+# --- Hash Configuration ---
+hash:
+  # Hash precision in bits: 32 or 64
+  precision: 64
+  # Hash function: "xxhash" or "sha1"
+  hash_fc: "xxhash"
+
+# --- Processing ---
+processing:
+  # Language for word tokenization
+  language: "english"
+  # Number of parallel tasks for stages 1 and 4
+  total_tasks: 8
+  # Count tokens before/after deduplication
+  count_tokens: true
+
+# --- Intermediate Storage ---
+# Paths for intermediate files between stages.
+# These can be local or S3 paths.
+intermediate:
+  base_path: "data/intermediate/minhash/"
+  signatures_subfolder: "signatures"
+  buckets_subfolder: "buckets"
+  remove_ids_subfolder: "remove_ids"
+
+# --- Executor ---
+# Executor type: "local" or "slurm"
+executor:
+  type: "local"
+  # Slurm-specific settings (ignored for local executor)
+  slurm:
+    partition: "cpu"
+    time: "5:00:00"
+    logging_dir: "logs/"
+    slurm_logs_folder: "slurm_logs/"
+    qos: "normal"
+    mem_per_cpu_gb: 4
